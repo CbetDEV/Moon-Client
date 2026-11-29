@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "moonclient",
+  "version": "1.0.0",
+  "name": "MoonClient",
+  "description": "Addon personalizado de Meteor Client by luchopro777",
+  "authors": ["luchopro777"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "meteor": [
+      "com.moonclient.MoonClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "meteor-client": "*"
+  }
+}

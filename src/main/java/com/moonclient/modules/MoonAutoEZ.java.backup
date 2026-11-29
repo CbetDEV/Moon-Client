@@ -1,0 +1,32 @@
+package com.moonclient.modules;
+
+import meteordevelopment.meteorclient.settings.StringSetting;
+import meteordevelopment.meteorclient.settings.IntSetting;
+import meteordevelopment.meteorclient.settings.Setting;
+import meteordevelopment.meteorclient.settings.SettingGroup;
+import meteordevelopment.meteorclient.systems.modules.Module;
+
+public class MoonAutoEZ extends Module {
+    private final SettingGroup sgGeneral = settings.getDefaultGroup();
+
+    private final Setting<String> message = sgGeneral.add(new StringSetting.Builder()
+        .name("message")
+        .description("Mensaje de kill. Usa %player% para el nombre del jugador.")
+        .defaultValue("%player% papeado por MoonClient")
+        .build()
+    );
+
+    private final Setting<Integer> delay = sgGeneral.add(new IntSetting.Builder()
+        .name("delay")
+        .description("Ticks de espera antes de enviar el mensaje.")
+        .defaultValue(2)
+        .min(0)
+        .sliderMax(40)
+        .build()
+    );
+
+    public MoonAutoEZ() {
+        super(com.moonclient.MoonClient.CATEGORY, "MoonAutoEZ",
+            "Envía un mensaje personalizado al matar a un jugador.");
+    }
+}
